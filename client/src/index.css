@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Gradient animated border buttons (inspired by @property + radial-gradient) */
+@property --button-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --button-fill-stop {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --rg-1-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --rg-1-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --rg-2-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 20%;
+}
+
+@property --rg-2-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 70%;
+}
+
+@property --rg-3-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 70%;
+}
+
+@property --rg-3-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 20%;
+}
+
+@property --rg-4-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --rg-4-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --rg-5-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 80%;
+}
+
+@property --rg-5-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+
+@property --rg-6-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 20%;
+}
+
+@property --rg-6-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 80%;
+}
+
+.gradient-button {
+  --button-fill-hover: #7c3aed;
+  padding: 0.5lh 1.5rem;
+  border-radius: 100vw;
+  border: 4px solid transparent;
+  font-weight: 600;
+  color: #1e293b; /* slate-800: light/transparent bg */
+  cursor: pointer;
+  transition: --button-fill 0.5s, --button-fill-stop 0.4s;
+  animation: gradient-movement 5s alternate infinite ease-in-out;
+  background:
+    radial-gradient(circle, var(--button-fill) var(--button-fill-stop), transparent) padding-box,
+    radial-gradient(circle 150px at var(--rg-2-x) var(--rg-2-y), #ffc8dd, transparent) border-box,
+    radial-gradient(circle 160px at var(--rg-3-x) var(--rg-3-y), #d4b3ff, transparent) border-box,
+    radial-gradient(circle 140px at var(--rg-4-x) var(--rg-4-y), #fdec8d, transparent) border-box,
+    radial-gradient(circle 130px at var(--rg-5-x) var(--rg-5-y), #ffab96, transparent) border-box,
+    radial-gradient(circle 180px at var(--rg-6-x) var(--rg-6-y), #ffc8dc, transparent) border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.gradient-button.secondary {
+  --button-fill-hover: white;
+  animation-delay: -2s;
+}
+
+.gradient-button:hover:not(:disabled),
+.gradient-button:focus-visible:not(:disabled) {
+  --button-fill-stop: 100%;
+  --button-fill: var(--button-fill-hover);
+  color: #1e293b}
+
+.gradient-button.bordered {
+  --button-fill-stop: 100%;
+  --button-fill: white;
+  color: #1e293b; /* slate-800: white bg */
+}
+
+.gradient-button.bordered:hover:not(:disabled),
+.gradient-button.bordered:focus-visible:not(:disabled) {
+  --button-fill-stop: 0%;
+  --button-fill: transparent;
+  color: #1e293b; /* slate-800: transparent bg, gradient border */
+}
+
+.gradient-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  animation-play-state: paused;
+}
+
+@keyframes gradient-movement {
+  25% {
+    --rg-1-x: 70%;
+    --rg-1-y: 20%;
+    --rg-5-x: 10%;
+    --rg-5-y: 80%;
+  }
+  40% {
+    --rg-2-x: 120%;
+    --rg-2-y: 50%;
+    --rg-6-x: 90%;
+    --rg-6-y: 20%;
+  }
+  45% {
+    --rg-4-x: -10%;
+    --rg-4-y: 10%;
+  }
+  50% {
+    --rg-3-x: 50%;
+    --rg-3-y: 50%;
+  }
+  70% {
+    --rg-1-x: -10%;
+    --rg-2-y: -20%;
+    --rg-5-x: 60%;
+    --rg-6-y: 90%;
+  }
+}
